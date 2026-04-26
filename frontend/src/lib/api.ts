@@ -28,7 +28,7 @@ import {
 } from "@/lib/monitoring-utils";
 
 const DEFAULT_API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1";
+  import.meta.env.VITE_API_BASE_URL || "/v2/api";
 
 const getApiBaseUrl = () =>
   localStorage.getItem("api_base_url") || DEFAULT_API_BASE_URL;
@@ -54,7 +54,7 @@ api.interceptors.response.use(
     if (err.response?.status === 401) {
       localStorage.removeItem("auth_token");
       localStorage.removeItem("auth_user");
-      window.location.href = "/login";
+      window.location.href = "/v2/login";
     }
     return Promise.reject(err);
   }

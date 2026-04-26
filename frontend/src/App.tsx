@@ -25,18 +25,74 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter basename="/v2">
           <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
-            <Route path="/health-centers" element={<ProtectedRoute><HealthCentersPage /></ProtectedRoute>} />
-            <Route path="/health-centers/register" element={<ProtectedRoute><RegisterHealthCenter /></ProtectedRoute>} />
-            <Route path="/health-centers/:id" element={<ProtectedRoute><HealthCenterDetail /></ProtectedRoute>} />
-            <Route path="/monitoring" element={<ProtectedRoute><MonitoringPage /></ProtectedRoute>} />
-            <Route path="/alerts" element={<ProtectedRoute><AlertsPage /></ProtectedRoute>} />
-            <Route path="/reports" element={<ProtectedRoute><ReportsPage /></ProtectedRoute>} />
-            <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/health-centers"
+              element={
+                <ProtectedRoute>
+                  <HealthCentersPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/health-centers/register"
+              element={
+                <ProtectedRoute>
+                  <RegisterHealthCenter />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/health-centers/:id"
+              element={
+                <ProtectedRoute>
+                  <HealthCenterDetail />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/monitoring"
+              element={
+                <ProtectedRoute>
+                  <MonitoringPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/alerts"
+              element={
+                <ProtectedRoute>
+                  <AlertsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reports"
+              element={
+                <ProtectedRoute>
+                  <ReportsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/settings"
+              element={
+                <ProtectedRoute>
+                  <SettingsPage />
+                </ProtectedRoute>
+              }
+            />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
